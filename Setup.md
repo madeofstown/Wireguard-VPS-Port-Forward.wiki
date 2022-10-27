@@ -12,4 +12,7 @@ If you aren't getting a reply for either of these you need to google how to assi
 
 You will be looking for the network interface adapter that has your public IP addresses. According to the picture mine is `ens192`.
 ## Wireguard
-Time to install and configure WireGuard. You will be installing it from the repo. The configuration will be done with help from [my example config files and scripts](https://github.com/randommouse/Wireguard-VPS-Port-Forward/tree/main/VPS). 
+Time to install and configure WireGuard. You will be installing it from the repo. The configuration will be done with help from [my example config files and scripts](https://github.com/randommouse/Wireguard-VPS-Port-Forward/tree/main/VPS).
+# Install
+This will install WireGuard and resolvconf:
+* `# apt install wireguard resolvconf`, wait for it to finish.  
