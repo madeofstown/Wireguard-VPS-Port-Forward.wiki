@@ -9,3 +9,6 @@ If yes then you've come to the right place! I've tried many different tutorials 
 
 # Prerequisites
 This guide is fairly specific and only covers setup on a *fresh installation* of Ubuntu Server 20.04 LTS. Furthermore, all commands are run as `root`. If you choose to deviate from the prerequisites then I assume you know what you are doing and you are making appropriate deviations from the instructions as well.
+
+### 1. VPS
+- A Virtual Private Server from a hosting provider. (I use a basic one from IONOS, $4 per month)
