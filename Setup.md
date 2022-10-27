@@ -8,3 +8,8 @@ Save this information somewhere for later. You'll need it when editing the scrip
 
 If you aren't getting a reply for either of these you need to google how to assign a static IP address for your particular hosting provider on Ubuntu.
 ### Get Network Interface Name
+* `ip a`, it should return something similar to this image:![netintcheck](https://raw.githubusercontent.com/randommouse/Wireguard-VPS-Port-Forward/main/img/netintcheck.png) 
+
+You will be looking for the network interface adapter that has your public IP addresses. According to the picture mine is `ens192`.
+## Wireguard
+Time to install and configure WireGuard. You will be installing it from the repo. The configuration will be done with help from my example scripts config files. 
