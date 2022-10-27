@@ -3,16 +3,19 @@
 ## Get some info
 Save this information somewhere for later. You'll need it when editing the scripts and config files.
 ### Check your IP
-* `# curl -4 icanhazip.com`, it should return your public IPv4 address.
-* `# curl -6 icanhazip.com`, it should return your public IPv6 address.
+* `$ curl -4 icanhazip.com`, it should return your public IPv4 address.
+* `$ curl -6 icanhazip.com`, it should return your public IPv6 address.
 
 If you aren't getting a reply for either of these you need to google how to assign a static IP address for your particular hosting provider on Ubuntu.
 ### Get Network Interface Name
-* `# ip a`, it should return something similar to this image:![netintcheck](https://raw.githubusercontent.com/randommouse/Wireguard-VPS-Port-Forward/main/img/netintcheck.png) 
+* `$ ip a`, it should return something similar to this image:![netintcheck](https://raw.githubusercontent.com/randommouse/Wireguard-VPS-Port-Forward/main/img/netintcheck.png) 
 
 You will be looking for the network interface adapter that has your public IP addresses. According to the picture mine is `ens192`.
 ## Wireguard
 Time to install and configure WireGuard. You will be installing it from the repo. The configuration will be done with help from [the example config files and scripts](https://github.com/randommouse/Wireguard-VPS-Port-Forward/tree/main/VPS).
 ### Install
-This will install WireGuard and resolvconf:
-* `# apt install wireguard resolvconf`, wait for it to finish.  
+This will install WireGuard and resolvconf then generate a private and public key:
+* `$ apt install wireguard resolvconf`, wait for it to finish.
+* Generate the private key: `$ wg genkey | tee /etc/wireguard/private.key`
+* Make the private key private!: `$ chmod go= /etc/wireguard/private.key`
+* Generate the public key: `$ cat /etc/wireguard/private.key | wg pubkey | tee /etc/wireguard/public.key`
