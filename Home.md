@@ -11,6 +11,11 @@ If yes then you've come to the right place! I've tried many different tutorials 
 This guide is fairly specific and only covers setup on a *fresh installation* of Ubuntu Server 20.04 LTS. Furthermore, all commands are run as `root`. If you choose to deviate from the prerequisites then I assume you know what you are doing and you are making appropriate deviations from the instructions as well.
 
 ### 1. VPS
-- A Virtual Private Server from a hosting provider. (I use a basic one from IONOS, $4 per month)
+- A Virtual Private Server from a hosting provider. (I use a basic one from IONOS, $4 per month.)
 - A public IPv4 and IPv6 address. These should usually come with the VPS.
-- A fresh install of Ubuntu Server 20.04 LTS. Don't want any `iptables` or routing rules mucking things up.
+- A fresh install of Ubuntu Server 20.04 LTS. (Don't want any `iptables` or routing rules mucking things up.)
+- Firewall ports opened that you want to forward to the local server. Do this in the client panel for your hosting provider. This guide does not support software firewalls such as UFW.
+### 2. Local Server
+- A local server or virtual machine set up on your local network.
+- A local IPv4 and IPv6 address. (This guide covers IPv6 but you don't *necessarily* need a local one assigned by your router.)
+- A fresh install of Ubuntu Server 20.04 LTS. (Again, we don't want any `iptables` or routing rules messing with things. A fresh install ensures that these won't be an issue.)
