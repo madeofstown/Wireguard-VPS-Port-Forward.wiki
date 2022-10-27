@@ -1,0 +1,8 @@
+# Overview
+***Does this picture look like what you are trying to accomplish with your WireGuard VPN?***
+![NetDiagram drawio](https://raw.githubusercontent.com/randommouse/Wireguard-VPS-Port-Forward/main/img/NetDiagram.drawio.png)
+If yes then you've come to the right place! I've tried many different tutorials and guides for port forwarding through a VPN tunnel and found they are all doing one thing that prevents them from being ideal for self-hosting. They employ a double-NAT that hides the source IP from the local server. This guide will: 
+- Help you set up a WireGuard VPN server on a Virtual Private Server that you have rented from a hosting provider.
+- Help you set up a WireGuard client on a local server.
+- Help you set up the local server to route all traffic which doesn't have a destination IP in the local network range through the WireGuard tunnel. You will still be able to connect to the server locally.
+- Help you set up port-forwarding from the Virtual Private Server to the local server for TCP services
