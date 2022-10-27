@@ -12,3 +12,5 @@ This guide is fairly specific and only covers setup on a *fresh installation* of
 
 ### 1. VPS
 - A Virtual Private Server from a hosting provider. (I use a basic one from IONOS, $4 per month)
+- A public IPv4 and IPv6 address. These should usually come with the VPS.
+- A fresh install of Ubuntu Server 20.04 LTS. Don't want any `iptables` or routing rules mucking things up.
