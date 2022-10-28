@@ -32,4 +32,4 @@ You will create and edit `/etc/wireguard/wg0.conf`
 * Change the `<Enter VPS PrivateKey>` placeholder to the value from `/etc/wireguard/private.key`
 * Save and exit.
 
-*Note: You will need to come back later to add the local server's public key. You will be told to do that after you set up WireGuard on the local server. For now, **save the VPS's public key (`/etc/wireguard/public.key`) somewhere locally so you have it ready for when you configure the local server.***
+*Note: You will need to come back later to add the local server's public key. You will be instructed to do that after you set up WireGuard on the local server. For now, **save the VPS's public key (`/etc/wireguard/public.key`) somewhere locally so you have it ready for when you configure the local server.***
