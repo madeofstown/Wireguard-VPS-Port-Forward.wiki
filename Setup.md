@@ -19,3 +19,13 @@ This will install WireGuard and resolvconf then generate a private and public ke
 * Generate the private key: `$ wg genkey | tee /etc/wireguard/private.key`
 * Make the private key private!: `$ chmod go= /etc/wireguard/private.key`
 * Generate the public key: `$ cat /etc/wireguard/private.key | wg pubkey | tee /etc/wireguard/public.key`
+### Config - Network
+This will enable IP forwarding.
+* `$ nano /etc/sysctl.conf`, find & uncomment or add at the end of the file:
+* `net.ipv4.ip_forward=1`
+* `net.ipv6.conf.all.forwarding=1`
+* Save the file and exit. Then, `$ sysctl -p`
+### Config - wg0
+You will create and edit `/etc/wireguard/wg0.conf`
+* `$ nano /etc/wireguard/wg0.conf`
+* Paste the contents from 
