@@ -1,6 +1,6 @@
 # VPS
 * `ssh` into your VPS as `root`
-## Get some info
+## Get Some Info
 Save this information somewhere for later. You'll need it when editing the scripts and config files.
 ### Check IP
 * `$ curl -4 icanhazip.com`, it should return your public IPv4 address.
@@ -17,7 +17,7 @@ Time to install and configure WireGuard. You will be installing it from the repo
 This will install WireGuard and resolvconf then generate a private and public key:
 * `$ apt install wireguard resolvconf`, wait for it to finish.
 * Generate the private key: `$ wg genkey | tee /etc/wireguard/private.key`
-* Make the private key private!: `$ chmod go= /etc/wireguard/private.key`
+* **Make the private key private**: `$ chmod go= /etc/wireguard/private.key`
 * Generate the public key: `$ cat /etc/wireguard/private.key | wg pubkey | tee /etc/wireguard/public.key`
 ### Config - Network
 This will enable IP forwarding.
@@ -33,3 +33,8 @@ You will create and edit `/etc/wireguard/wg0.conf`
 * Save and exit.
 
 *Note: You will need to come back later to add the local server's public key. You will be instructed to do that after you set up WireGuard on the local server. For now, **save the VPS's public key (`/etc/wireguard/public.key`) somewhere locally so you have it ready for when you configure the local server.***
+### Config - PostUp & PostDown
+You will create and edit `/etc/wireguard/PostUp.sh` and `/etc/wireguard/PostDown.sh`. These scripts will run after the WireGuard tunnel starts up (PostUp) and after the tunnel goes down (PostDown). They are esentially very similar, PostDown just removes the `iptables` rules that were set up by PostUp.
+* Create `PostUp.sh`, `$ nano /etc/wireguard/PostUp.sh`
+* Paste contents from [PostUp.example.sh](https://github.com/randommouse/Wireguard-VPS-Port-Forward/blob/main/VPS/PostUp.example.sh)
+* Replace all the `<placeholder values>` with the information you got in the [Get Some Info](https://github.com/randommouse/Wireguard-VPS-Port-Forward/wiki/Setup#get-some-info) section.
