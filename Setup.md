@@ -2,7 +2,7 @@
 * `ssh` into your VPS as `root`
 ## Get some info
 Save this information somewhere for later. You'll need it when editing the scripts and config files.
-### Check your IP
+### Check IP
 * `$ curl -4 icanhazip.com`, it should return your public IPv4 address.
 * `$ curl -6 icanhazip.com`, it should return your public IPv6 address.
 
@@ -28,4 +28,7 @@ This will enable IP forwarding.
 ### Config - wg0
 You will create and edit `/etc/wireguard/wg0.conf`
 * `$ nano /etc/wireguard/wg0.conf`
-* Paste the contents from 
+* Paste the contents from [wg0.example.conf](https://github.com/randommouse/Wireguard-VPS-Port-Forward/blob/main/VPS/wg0.example.conf)
+* Change the <Enter VPS PrivateKey> placeholder to the value from `/etc/wireguard/private.key`
+* Save and exit.
+*Note: You will need to come back later to add the local server's public key. You will be told to do that after you set up WireGuard on the local server.*
